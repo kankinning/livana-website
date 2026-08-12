@@ -54,7 +54,7 @@
           <p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Apply Now</p>
           <h2 style="margin: 0; font-size: clamp(36px, 4vw, 58px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600;">Our Buildings</h2>
         </div>
-        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4C5862; max-width: 62ch; text-wrap: pretty;">Livana Co. currently manages Build-to-Rent communities in Albany, Auckland, one open for tenancy today, one underway. Each building is represented by its own image; clicking through application page.</p>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4C5862; max-width: 62ch; text-wrap: pretty;">Livana Co. currently manages Build-to-Rent communities in Albany, Auckland, one fully leased, one underway. Each building is represented by its own image; clicking through takes visitors to that building's next step.</p>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2px; background: #1B2A38; border: 2px solid #1B2A38;">
@@ -64,10 +64,10 @@
             <img id="livana-okla-exterior" src="./images/livana-okla-exterior-crop.png" alt="OKLA" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
           </div>
           <div style="padding: 36px 36px 40px; display: flex; flex-direction: column; gap: 18px; flex: 1;">
-            <p style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #FBF9F5; background: #7C8B6F; padding: 7px 12px;">Now Leasing</p>
+            <p style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #4C5862; background: transparent; border: 2px solid #C9C2B4; padding: 5px 12px;">Waiting List</p>
             <h3 style="margin: 0; font-size: 40px; line-height: 1; letter-spacing: -0.02em; font-weight: 600;">O.K.L.A.</h3>
-            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4C5862; flex: 1; text-wrap: pretty;">117 professionally managed apartments in Albany, open for tenancy. Click through to start a rental application.</p>
-            <a href="https://apply.tenant.co.nz/tps7951" target="_blank" rel="noopener" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; background: #1B2A38; color: #FBF9F5; padding: 16px 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;" style-hover="background: #7C8B6F; color: #FBF9F5">Apply Now <span style="font-size: 16px;">→</span></a>
+            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4C5862; flex: 1; text-wrap: pretty;">117 professionally managed apartments in Albany, currently fully leased. Contact us to join the waiting list.</p>
+            <button type="button" onClick="{{ openLeased }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; background: #1B2A38; color: #FBF9F5; border: none; padding: 16px 24px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;" style-hover="background: #7C8B6F; color: #FBF9F5">Apply Now <span style="font-size: 16px;">→</span></button>
           </div>
         </article>
 
@@ -386,11 +386,26 @@
             <textarea name="message" rows="5" style="font-family: Archivo, sans-serif; font-size: 17px; color: #1B2A38; background: transparent; border: none; border-bottom: 2px solid #1B2A38; padding: 12px 2px; outline: none; resize: vertical;"></textarea>
           </label>
           <button type="submit" style="align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; gap: 12px; background: #1B2A38; color: #FBF9F5; border: none; padding: 17px 26px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;" style-hover="background: #7C8B6F">Send Message <span style="font-size: 16px;">→</span></button>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #8A8375;">This opens your email app with the message ready to send.</p>
           <p style="margin: 0; min-height: 22px; font-size: 15px; color: #7C8B6F;">{{ formNote }}</p>
         </form>
       </div>
     </div>
   </section>
+
+  <sc-if value="{{ leasedOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLeased }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(20,32,43,0.62); display: flex; align-items: center; justify-content: center; padding: 24px;">
+      <div onClick="{{ stop }}" style="background: #FBF9F5; border: 2px solid #1B2A38; max-width: 480px; width: 100%; padding: 44px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">O.K.L.A.</p>
+        <h3 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; text-wrap: pretty;">O.K.L.A. is currently fully leased.</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">Please contact us to be on the waiting list.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px;">
+          <a href="#contact" onClick="{{ closeLeased }}" style="display: inline-flex; align-items: center; gap: 12px; background: #1B2A38; color: #FBF9F5; padding: 15px 22px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;" style-hover="background: #7C8B6F; color: #FBF9F5">Contact Us <span style="font-size: 16px;">→</span></a>
+          <button type="button" onClick="{{ closeLeased }}" style="display: inline-flex; align-items: center; background: transparent; border: 2px solid #C9C2B4; color: #4C5862; padding: 13px 20px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;" style-hover="border-color: #1B2A38; color: #1B2A38">Close</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 
   <footer style="background: #1B2A38; color: rgba(251,249,245,0.7);">
     <div style="max-width: 1280px; margin: 0 auto; padding: 44px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;">
@@ -403,13 +418,29 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { formNote: "" };
+  state = { formNote: "", leasedOpen: false };
   renderVals() {
     return {
       formNote: this.state.formNote,
+      leasedOpen: this.state.leasedOpen,
+      openLeased: () => this.setState({ leasedOpen: true }),
+      closeLeased: () => this.setState({ leasedOpen: false }),
+      stop: (e) => e.stopPropagation(),
       onSubmit: (e) => {
         e.preventDefault();
-        this.setState({ formNote: "Thanks. Connect this form to Wix Forms on publish." });
+        const f = e.target;
+        const name = (f.name && f.name.value || "").trim();
+        const email = (f.email && f.email.value || "").trim();
+        const message = (f.message && f.message.value || "").trim();
+        if (!name || !email || !message) {
+          this.setState({ formNote: "Please complete all three fields." });
+          return;
+        }
+        const subject = "Website enquiry from " + name;
+        const body = name + "\n" + email + "\n\n" + message;
+        window.location.href = "mailto:info@livana.co.nz?subject=" +
+          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        this.setState({ formNote: "Opening your email app. If nothing happens, write to info@livana.co.nz." });
       },
     };
   }
