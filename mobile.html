@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-5024fd9a-56e3-46b3-ba47-44ec14d60f06/styles.css">
+<script src="_ds/modernist-5024fd9a-56e3-46b3-ba47-44ec14d60f06/_ds_bundle.js"></script>
+<script>
+(function(){
+  try{
+    if (!/mobile\.html$/i.test(location.pathname)) return;
+    if (location.search.indexOf('mobile=1') > -1) { sessionStorage.setItem('livana-force-mobile','1'); return; }
+    if (sessionStorage.getItem('livana-force-mobile')) return;
+    if (!/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(navigator.userAgent||'')) {
+      location.replace('index.html' + location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+<style>
+  @font-face { font-family: "Livana Logo"; src: url("fonts/LivanaLogoR-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FBF9F5; }
+  a { color: #1B2A38; text-decoration: none; }
+  a:hover { color: #7C8B6F; }
+  ::selection { background: #DDE2D4; }
+</style>
+</helmet>
+
+<div style="font-family: Archivo, system-ui, sans-serif; color: #1B2A38; background: #FBF9F5; -webkit-font-smoothing: antialiased; overflow-x: hidden;">
+
+  <header style="position: sticky; top: 0; z-index: 60; background: rgba(251,249,245,0.96); backdrop-filter: blur(10px); border-bottom: 2px solid #1B2A38;">
+    <div style="padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="#home" style="white-space: nowrap; font-family: 'Livana Logo', Archivo, sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.1em; color: #1B2A38;">LIVANA CO.</a>
+      <button type="button" onClick="{{ toggleMenu }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; background: #1B2A38; color: #FBF9F5; border: none; padding: 0 16px; font-family: Archivo, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;">{{ menuLabel }}</button>
+    </div>
+  </header>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 55; background: #1B2A38; padding: 16px 20px 40px; display: flex; flex-direction: column; overflow-y: auto;">
+      <a href="#home" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">Home</a>
+      <a href="#apply" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">Apply</a>
+      <a href="#about" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">About</a>
+      <a href="#track-record" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">Track Record</a>
+      <a href="#current-project" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">Current Project</a>
+      <a href="#community" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">Community</a>
+      <a href="#team" onClick="{{ closeMenu }}" style="color: #FBF9F5; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; padding: 18px 0; border-bottom: 1px solid rgba(251,249,245,0.22);">Team</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="margin-top: 28px; display: inline-flex; align-items: center; justify-content: space-between; background: #FBF9F5; color: #1B2A38; padding: 18px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Contact <span style="font-size: 17px;">→</span></a>
+    </nav>
+  </sc-if>
+
+  <section id="home" data-screen-label="Hero" style="min-height: 82vh; display: flex; align-items: flex-end; background: #1B2A38; padding: 100px 20px 56px;">
+    <div style="width: 100%;">
+      <div style="width: 48px; height: 2px; background: #A8B79A; margin-bottom: 24px;"></div>
+      <h1 style="margin: 0; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; color: #FFFFFF; text-wrap: pretty;">Professional Build-to-Rent Operators</h1>
+      <p style="margin: 24px 0 0; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.82); text-wrap: pretty;">Livana Co. designs, manages and grows long-term rental communities across Auckland. Built for residents, built to last.</p>
+      <a href="#contact" style="display: flex; align-items: center; justify-content: space-between; margin-top: 32px; background: #FBF9F5; color: #1B2A38; padding: 18px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Get in Touch <span style="font-size: 17px;">→</span></a>
+    </div>
+  </section>
+
+  <section id="apply" data-screen-label="Apply" style="padding: 72px 20px 80px; border-bottom: 2px solid #1B2A38;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Apply Now</p>
+    <h2 style="margin: 0 0 24px; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">Our Buildings</h2>
+    <p style="margin: 0 0 40px; font-size: 16px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">Livana Co. currently manages Build-to-Rent communities in Albany, Auckland, one fully leased, one underway. Each building is represented by its own image; clicking through takes visitors to that building's next step.</p>
+
+    <article style="border: 2px solid #1B2A38; margin-bottom: 24px;">
+      <div style="position: relative; aspect-ratio: 4 / 3;">
+        <img src="./images/livana-okla-exterior-crop.png" alt="OKLA" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+      <div style="border-top: 2px solid #1B2A38; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 16px;">
+        <p style="margin: 0; align-self: flex-start; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #4C5862; border: 2px solid #C9C2B4; padding: 5px 10px;">Waiting List</p>
+        <h3 style="margin: 0; font-size: 32px; line-height: 1; letter-spacing: -0.02em; font-weight: 600;">O.K.L.A.</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">117 professionally managed apartments in Albany, currently fully leased. Contact us to join the waiting list.</p>
+        <button type="button" onClick="{{ openLeased }}" style="display: flex; align-items: center; justify-content: space-between; background: #1B2A38; color: #FBF9F5; border: none; padding: 17px 20px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;">Apply Now <span style="font-size: 16px;">→</span></button>
+      </div>
+    </article>
+
+    <article style="border: 2px solid #1B2A38;">
+      <div style="position: relative; aspect-ratio: 4 / 3;">
+        <img src="./images/livana-okla-render-crop.png" alt="OKLA - LIVANA exterior render" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+        <div style="position: absolute; left: 0; bottom: 0; background: rgba(27,42,56,0.88); color: #FBF9F5; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 10px;">Artist's impression</div>
+      </div>
+      <div style="border-top: 2px solid #1B2A38; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 16px;">
+        <p style="margin: 0; align-self: flex-start; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #4C5862; border: 2px solid #C9C2B4; padding: 5px 10px;">Coming Soon</p>
+        <h3 style="margin: 0; font-size: 32px; line-height: 1; letter-spacing: -0.02em; font-weight: 600;">OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span></h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">140 new Build-to-Rent apartments in Albany, currently under development. Register your interest ahead of opening.</p>
+        <span style="display: flex; align-items: center; justify-content: center; border: 2px solid #C9C2B4; color: #9A9384; padding: 15px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Coming Soon</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="about" data-screen-label="About" style="padding: 72px 20px 80px; background: #F2EEE7; border-bottom: 2px solid #1B2A38;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">About</p>
+    <h2 style="margin: 0 0 36px; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">About <span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA Co.</span></h2>
+
+    <div style="display: flex; flex-direction: column; gap: 24px; border-top: 2px solid #1B2A38; padding-top: 32px;">
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3A464F; text-wrap: pretty;">Livana Co. is a professional Build-to-Rent (BTR) operator. We do not engage in property speculation or build-to-sell development. We operate long-term rental housing, built around a fully integrated, professionally managed BTR platform.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3A464F; text-wrap: pretty;">Build-to-Rent is fundamentally different from traditional residential property management. It is a long-term, income-generating rental model, professionally managed at scale to deliver consistent outcomes for both residents and owners.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3A464F; text-wrap: pretty;">Livana Co. brings together expertise across Build-to-Rent operations, residential development, hotel and hospitality asset management, and purpose-built student accommodation, forming a multi-disciplinary, institutionally governed operating platform.</p>
+    </div>
+
+    <div style="margin-top: 48px; border-top: 2px solid #1B2A38; padding-top: 36px;">
+      <img src="./images/livana-kim-crop.png" alt="Kim Barrett portrait" style="display: block; width: 160px; height: 192px; object-fit: cover;" />
+      <blockquote style="margin: 28px 0 0; font-size: 23px; line-height: 1.35; letter-spacing: -0.015em; font-weight: 500; color: #1B2A38; text-wrap: pretty;">“We welcome the opportunity to manage a scalable, professionally managed BTR operating business aligned with New Zealand's housing and investment objectives.”</blockquote>
+      <p style="margin: 20px 0 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">— Kim Barrett, Director</p>
+    </div>
+  </section>
+
+  <section id="track-record" data-screen-label="Track Record" style="padding: 72px 20px 80px; border-bottom: 2px solid #1B2A38;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Track Record</p>
+    <h2 style="margin: 0 0 20px; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">Track Record</h2>
+    <p style="margin: 0 0 40px; font-size: 16px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">Our team's experience spans award-winning residential development and hands-on Build-to-Rent operation.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid #1B2A38; border-left: 2px solid #1B2A38;">
+      <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 22px 16px;">
+        <p style="margin: 0; font-size: 34px; line-height: 1; letter-spacing: -0.04em; font-weight: 600;">117</p>
+        <p style="margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #4C5862;">units delivered, OKLA 1</p>
+      </div>
+      <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 22px 16px;">
+        <p style="margin: 0; font-size: 34px; line-height: 1; letter-spacing: -0.04em; font-weight: 600;">50%+</p>
+        <p style="margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #4C5862;">of OKLA 1's units self-managed since 2020</p>
+      </div>
+      <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 22px 16px;">
+        <p style="margin: 0; font-size: 34px; line-height: 1; letter-spacing: -0.04em; font-weight: 600;">140</p>
+        <p style="margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #4C5862;">units under development, OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span></p>
+      </div>
+      <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 22px 16px;">
+        <p style="margin: 0; font-size: 34px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; color: #7C8B6F;">2021</p>
+        <p style="margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #4C5862;">Property Council Excellence Award</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px;">
+      <div style="border-top: 2px solid #1B2A38; padding: 26px 0;">
+        <h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">O.K.L.A. (2020)</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">A 117-unit residential development in Albany, Auckland, delivered by our development partner Kingsman Development. Winner of the Property Council Excellence Award for Multi-Unit Residential Property, 2021.</p>
+      </div>
+      <div style="border-top: 1px solid #D9D3C7; padding: 26px 0;">
+        <h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Ongoing Management (2020–Present)</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">Following completion of OKLA 1 in 2020, our founding team has directly managed more than half of OKLA 1's 117 units in Albany, with operational income growing steadily every year since 2020.</p>
+      </div>
+      <div style="border-top: 1px solid #D9D3C7; border-bottom: 1px solid #D9D3C7; padding: 26px 0;">
+        <h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Institutional Partnerships</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">We work alongside some of New Zealand's most established property and hospitality operators: Ergon Properties (New Zealand's largest student accommodation owner), Haydn &amp; Rollett (delivery and funding partner behind major BTR projects, including the 121-unit Resident Properties development), Marsden Group (the national accommodation operator behind Ramada and other hospitality brands), and Kingsman Development (developer of the award-winning OKLA 1 apartment building).</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 44px;">
+      <p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Built and operating</p>
+      <img src="./images/livana-interior-2-crop.png" alt="Real interior / lobby photo" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 16px;" />
+    </div>
+
+    <div style="margin-top: 36px;">
+      <p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Award</p>
+      <img src="./images/livana-award-crop.png" alt="Property Council Excellence Award graphic" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain;" />
+    </div>
+
+    <div style="margin-top: 48px; border-top: 2px solid #1B2A38; padding-top: 32px;">
+      <p style="margin: 0 0 28px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Partners</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; align-items: center;">
+        <img src="./images/livana-logo-ergon-crop.png" alt="Ergon Properties logo" style="display: block; width: 100%; height: 44px; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply;" />
+        <img src="./images/livana-logo-hr-crop.png" alt="Haydn &amp; Rollett logo" style="display: block; width: 100%; height: 44px; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply;" />
+        <img src="./images/livana-logo-marsden-crop.png" alt="Marsden Group logo" style="display: block; width: 100%; height: 44px; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply;" />
+        <img src="./images/livana-logo-kingsman-crop.png" alt="Kingsman Development logo" style="display: block; width: 100%; height: 44px; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply;" />
+      </div>
+    </div>
+  </section>
+
+  <section id="current-project" data-screen-label="Current Project" style="padding: 72px 20px 80px; background: #1B2A38; color: #FBF9F5; border-bottom: 2px solid #1B2A38;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #A8B79A; font-weight: 600;">Current Project</p>
+    <h2 style="margin: 0 0 32px; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; color: #FFFFFF;">OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span></h2>
+
+    <div style="border-top: 2px solid rgba(251,249,245,0.35); padding-top: 32px;">
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: rgba(251,249,245,0.86); text-wrap: pretty;">Livana Co. is the appointed Build-to-Rent Manager for OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span>, a 140-unit purpose-built rental community at 12 Davies Drive, Albany, Auckland. Spanning nine levels with integrated retail, communal amenity and dedicated parking, OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span> is being delivered as a single, professionally managed rental community, finished to a light-luxury residential standard.</p>
+      <p style="margin: 24px 0 0; font-size: 17px; line-height: 1.65; color: #A8B79A; text-wrap: pretty;">The project is shovel-ready, with resource consent approved and detailed design complete.</p>
+    </div>
+
+    <div style="position: relative; aspect-ratio: 3 / 4; margin-top: 36px;">
+      <img src="./images/livana-interior-3-crop.png" alt="OKLA - LIVANA interior, artist's impression" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+      <div style="position: absolute; left: 0; bottom: 0; background: rgba(27,42,56,0.88); color: #FBF9F5; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 10px;">Artist's impression</div>
+    </div>
+
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid rgba(251,249,245,0.28); border-left: 2px solid rgba(251,249,245,0.28);">
+      <div style="border-right: 2px solid rgba(251,249,245,0.28); border-bottom: 2px solid rgba(251,249,245,0.28); padding: 22px 16px;">
+        <p style="margin: 0; font-size: 32px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; color: #FFFFFF;">140</p>
+        <p style="margin: 10px 0 0; font-size: 13px; color: rgba(251,249,245,0.72);">residential units</p>
+      </div>
+      <div style="border-right: 2px solid rgba(251,249,245,0.28); border-bottom: 2px solid rgba(251,249,245,0.28); padding: 22px 16px;">
+        <p style="margin: 0; font-size: 32px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; color: #FFFFFF;">9</p>
+        <p style="margin: 10px 0 0; font-size: 13px; color: rgba(251,249,245,0.72);">levels</p>
+      </div>
+      <div style="border-right: 2px solid rgba(251,249,245,0.28); border-bottom: 2px solid rgba(251,249,245,0.28); padding: 22px 16px;">
+        <p style="margin: 0; font-size: 26px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; color: #FFFFFF;">~15,600m²</p>
+        <p style="margin: 10px 0 0; font-size: 13px; color: rgba(251,249,245,0.72);">total building area</p>
+      </div>
+      <div style="border-right: 2px solid rgba(251,249,245,0.28); border-bottom: 2px solid rgba(251,249,245,0.28); padding: 22px 16px;">
+        <p style="margin: 0; font-size: 26px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; color: #A8B79A;">Albany</p>
+        <p style="margin: 10px 0 0; font-size: 13px; color: rgba(251,249,245,0.72);">Auckland</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" data-screen-label="Community" style="padding: 72px 20px 80px; border-bottom: 2px solid #1B2A38;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Community</p>
+    <h2 style="margin: 0; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; text-wrap: pretty;">Community is the heart of Build-to-Rent</h2>
+    <p style="margin: 24px 0 0; font-size: 17px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">A building does not create a community on its own. We choose sites where one already exists, and then we open our doors to it.</p>
+
+    <div style="margin-top: 48px; border-top: 2px solid #1B2A38; padding-top: 32px;">
+      <p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Fields Café</p>
+      <h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: pretty;">We build the community before the building.</h3>
+      <img src="./images/livana-fields-cafe-crop.png" alt="Fields Café" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 24px;" />
+      <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">Fields Café is a stand-alone building we put up on the OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span> site while the development itself was still on the drawing board. It was built for one reason: to start the community first. Before there is a building to lease, there is a place to gather, and the community forms around that rather than around the completed apartments.</p>
+      <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">That is what happened. Fields Café now functions as a community centre for the surrounding streets: people meet there, and children play in the playground beside it. When construction begins, the café will move into the development rather than close. The same room is carried forward, so the community that formed around it continues inside the building it was always meant to serve.</p>
+    </div>
+
+    <div style="margin-top: 48px; border-top: 2px solid #1B2A38; padding-top: 32px;">
+      <p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">How we choose the location of our project</p>
+      <h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: pretty;">We choose amenity rich locations.</h3>
+      <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">We choose sites where the surrounding suburb already does the work. Albany is the clearest example: within walking distance there is a shopping centre, a stadium, an aquatic centre, and both intermediate and secondary schools. None of it had to be duplicated inside the building for our residents to have access to it.</p>
+      <p style="margin: 0 0 32px; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">Choosing locations this way avoids a familiar kind of waste: private gyms, pools and function rooms that sit empty most of the week while equivalent public facilities operate a few minutes away. Rather than enclosing residents inside a single building, we would rather invite them to use what the suburb already does well.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid #1B2A38; border-left: 2px solid #1B2A38;">
+        <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 20px 14px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;">Retail</p>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #4C5862;">Westfield Albany and the surrounding town centre</p>
+        </div>
+        <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 20px 14px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;">Sport</p>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #4C5862;">North Harbour Stadium and its playing fields</p>
+        </div>
+        <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 20px 14px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;">Aquatics</p>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #4C5862;">Albany Stadium Pool, a short walk away</p>
+        </div>
+        <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 20px 14px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;">Schools</p>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #4C5862;">Albany Junior High and Albany Senior High</p>
+        </div>
+        <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 20px 14px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;">Transport</p>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #4C5862;">Albany Bus Station on the Northern Busway</p>
+        </div>
+        <div style="border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38; padding: 20px 14px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;">University</p>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #4C5862;">Massey University Albany campus</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px; border-top: 2px solid #1B2A38; padding-top: 32px;">
+      <p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">The Community Room</p>
+      <h3 style="margin: 0 0 20px; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: pretty;">Inside OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span>, a Community Room that works both ways.</h3>
+      <p style="margin: 0 0 28px; font-size: 16px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">OKLA -&nbsp;<span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA</span> includes a dedicated Community Room on the ground floor, a flexible space for residents to host a dinner, work quietly, or run a class. It is also available to groups from the surrounding neighbourhood, so the traffic runs inward as well as outward.</p>
+
+      <div style="display: flex; flex-direction: column; border-top: 2px solid #1B2A38; border-left: 2px solid #1B2A38;">
+        <div style="position: relative; aspect-ratio: 4 / 3; border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38;">
+          <img src="./images/livana-community-room-1-crop.png" alt="OKLA - LIVANA Community Room, artist's impression" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+          <div style="position: absolute; left: 0; bottom: 0; background: rgba(27,42,56,0.88); color: #FBF9F5; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 10px;">Artist's impression</div>
+        </div>
+        <div style="position: relative; aspect-ratio: 4 / 3; border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38;">
+          <img src="./images/livana-community-room-2-crop.png" alt="OKLA - LIVANA Community Room, artist's impression" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+          <div style="position: absolute; left: 0; bottom: 0; background: rgba(27,42,56,0.88); color: #FBF9F5; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 10px;">Artist's impression</div>
+        </div>
+        <div style="position: relative; aspect-ratio: 4 / 3; border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38;">
+          <img src="./images/livana-community-room-3-crop.png" alt="OKLA - LIVANA Community Room, artist's impression" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+          <div style="position: absolute; left: 0; bottom: 0; background: rgba(27,42,56,0.88); color: #FBF9F5; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 10px;">Artist's impression</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" data-screen-label="Team" style="padding: 72px 20px 80px; background: #F2EEE7; border-bottom: 2px solid #1B2A38;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Our Team</p>
+    <h2 style="margin: 0 0 40px; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">Our Team</h2>
+
+    <div style="border-top: 2px solid #1B2A38; padding-top: 28px;">
+      <p style="margin: 0 0 28px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;">Directors</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px;">
+        <div>
+          <img src="./images/livana-team-kim-crop.png" alt="Kim Barrett headshot" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;" />
+          <h3 style="margin: 16px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;">Kim Barrett</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4C5862;">Director, Ergon Properties and Haydn &amp; Rollett</p>
+        </div>
+        <div>
+          <img src="./images/livana-team-frank-crop.png" alt="Frank Li headshot" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;" />
+          <h3 style="margin: 16px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;">Frank Li</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4C5862;">Director, King Oak Group</p>
+        </div>
+        <div>
+          <img src="./images/livana-team-ken-crop.png" alt="Ken Chen headshot" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;" />
+          <h3 style="margin: 16px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;">Ken Chen</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4C5862;">Director, King Oak Group</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 44px; border-top: 2px solid #1B2A38; padding-top: 28px;">
+      <p style="margin: 0 0 28px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;">Advisory Board</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px;">
+        <div>
+          <img src="./images/livana-team-sajad-crop.png" alt="Sajad Bassam headshot" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;" />
+          <h3 style="margin: 16px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;">Sajad Bassam</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4C5862;">Director, Marsden Group</p>
+        </div>
+        <div>
+          <img src="./images/livana-team-jacqui-crop.png" alt="Jacqui Cheal headshot" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;" />
+          <h3 style="margin: 16px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;">Jacqui Cheal</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4C5862;">COO, Marsden Group</p>
+        </div>
+        <div>
+          <img src="./images/livana-team-brett-crop.png" alt="Brett Heaven headshot" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;" />
+          <h3 style="margin: 16px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;">Brett Heaven</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4C5862;">Principal, Rubix</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-screen-label="Contact" style="padding: 72px 20px 80px;">
+    <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Contact</p>
+    <h2 style="margin: 0 0 32px; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">Get in Touch</h2>
+
+    <div style="border-top: 2px solid #1B2A38; padding-top: 28px;">
+      <p style="margin: 0 0 20px; font-size: 20px; font-weight: 600;"><span style="font-family: 'Livana Logo', Archivo, sans-serif; font-weight: 400; letter-spacing: 0.01em; font-size: 1.03em;">LIVANA Co.</span></p>
+      <div style="display: flex; flex-direction: column;">
+        <div style="padding: 16px 0; border-top: 1px solid #D9D3C7;">
+          <p style="margin: 0 0 6px; color: #8A8375; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Address</p>
+          <p style="margin: 0; font-size: 16px; color: #3A464F;">102 Rosedale Road, Rosedale, Auckland</p>
+        </div>
+        <div style="padding: 16px 0; border-top: 1px solid #D9D3C7;">
+          <p style="margin: 0 0 6px; color: #8A8375; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Phone</p>
+          <a href="tel:0800662288" style="font-size: 16px; color: #3A464F;">0800 662 288</a>
+        </div>
+        <div style="padding: 16px 0; border-top: 1px solid #D9D3C7;">
+          <p style="margin: 0 0 6px; color: #8A8375; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Email</p>
+          <a href="mailto:info@livana.co.nz" style="font-size: 16px; color: #3A464F;">info@livana.co.nz</a>
+        </div>
+        <div style="padding: 16px 0; border-top: 1px solid #D9D3C7; border-bottom: 1px solid #D9D3C7;">
+          <p style="margin: 0 0 6px; color: #8A8375; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Website</p>
+          <a href="https://livana.co.nz" style="font-size: 16px; color: #3A464F;">livana.co.nz</a>
+        </div>
+      </div>
+    </div>
+
+    <form onSubmit="{{ onSubmit }}" style="margin-top: 40px; display: flex; flex-direction: column; gap: 22px;">
+      <label style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #4C5862;">Name</span>
+        <input type="text" name="name" style="font-family: Archivo, sans-serif; font-size: 16px; color: #1B2A38; background: transparent; border: none; border-bottom: 2px solid #1B2A38; padding: 12px 2px; outline: none;" />
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #4C5862;">Email</span>
+        <input type="email" name="email" style="font-family: Archivo, sans-serif; font-size: 16px; color: #1B2A38; background: transparent; border: none; border-bottom: 2px solid #1B2A38; padding: 12px 2px; outline: none;" />
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #4C5862;">Message</span>
+        <textarea name="message" rows="5" style="font-family: Archivo, sans-serif; font-size: 16px; color: #1B2A38; background: transparent; border: none; border-bottom: 2px solid #1B2A38; padding: 12px 2px; outline: none; resize: vertical;"></textarea>
+      </label>
+      <button type="submit" style="display: flex; align-items: center; justify-content: space-between; background: #1B2A38; color: #FBF9F5; border: none; padding: 18px 20px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;">Send Message <span style="font-size: 16px;">→</span></button>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #8A8375;">This opens your email app with the message ready to send.</p>
+      <p style="margin: 0; min-height: 20px; font-size: 15px; color: #7C8B6F;">{{ formNote }}</p>
+    </form>
+  </section>
+
+  <sc-if value="{{ leasedOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLeased }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(20,32,43,0.62); display: flex; align-items: flex-end; padding: 0;">
+      <div onClick="{{ stop }}" style="background: #FBF9F5; border-top: 2px solid #1B2A38; width: 100%; padding: 32px 20px 36px; display: flex; flex-direction: column; gap: 16px;">
+        <p style="margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">O.K.L.A.</p>
+        <h3 style="margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; text-wrap: pretty;">O.K.L.A. is currently fully leased.</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4C5862; text-wrap: pretty;">Please contact us to be on the waiting list.</p>
+        <a href="#contact" onClick="{{ closeLeased }}" style="margin-top: 6px; display: flex; align-items: center; justify-content: space-between; background: #1B2A38; color: #FBF9F5; padding: 17px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Contact Us <span style="font-size: 16px;">→</span></a>
+        <button type="button" onClick="{{ closeLeased }}" style="display: flex; align-items: center; justify-content: center; background: transparent; border: 2px solid #C9C2B4; color: #4C5862; padding: 15px 20px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;">Close</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer style="background: #1B2A38; color: rgba(251,249,245,0.7); padding: 32px 20px 36px; display: flex; flex-direction: column; gap: 14px;">
+    <span style="font-family: 'Livana Logo', Archivo, sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.1em; color: #FBF9F5;">LIVANA CO.</span>
+    <span style="font-size: 13px;">© 2026 Livana Co. All rights reserved.</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 390, &quot;height&quot;: 844}}">
+class Component extends DCLogic {
+  state = { formNote: "", leasedOpen: false, menuOpen: false };
+  renderVals() {
+    return {
+      formNote: this.state.formNote,
+      leasedOpen: this.state.leasedOpen,
+      menuOpen: this.state.menuOpen,
+      menuLabel: this.state.menuOpen ? "Close" : "Menu",
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openLeased: () => this.setState({ leasedOpen: true, menuOpen: false }),
+      closeLeased: () => this.setState({ leasedOpen: false }),
+      stop: (e) => e.stopPropagation(),
+      onSubmit: (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const name = (f.name && f.name.value || "").trim();
+        const email = (f.email && f.email.value || "").trim();
+        const message = (f.message && f.message.value || "").trim();
+        if (!name || !email || !message) {
+          this.setState({ formNote: "Please complete all three fields." });
+          return;
+        }
+        const subject = "Website enquiry from " + name;
+        const body = name + "\n" + email + "\n\n" + message;
+        window.location.href = "mailto:info@livana.co.nz?subject=" +
+          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        this.setState({ formNote: "Opening your email app. If nothing happens, write to info@livana.co.nz." });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

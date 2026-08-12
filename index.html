@@ -10,6 +10,18 @@
 <!--[CDATA[<sc-helmet-->
 <link rel="stylesheet" href="_ds/modernist-5024fd9a-56e3-46b3-ba47-44ec14d60f06/styles.css">
 <script src="_ds/modernist-5024fd9a-56e3-46b3-ba47-44ec14d60f06/_ds_bundle.js"></script>
+<script>
+(function(){
+  try{
+    if (!/(^|\/)(index\.html)?$/i.test(location.pathname)) return;
+    if (location.search.indexOf('desktop=1') > -1) { sessionStorage.setItem('livana-force-desktop','1'); return; }
+    if (sessionStorage.getItem('livana-force-desktop')) return;
+    if (/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(navigator.userAgent||'')) {
+      location.replace('mobile.html' + location.hash);
+    }
+  }catch(e){}
+})();
+</script>
 <style>
   @font-face { font-family: "Livana Logo"; src: url("fonts/LivanaLogoR-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
   html { scroll-behavior: smooth; }
