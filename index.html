@@ -10,7 +10,6 @@
 <!--[CDATA[<sc-helmet-->
 <link rel="stylesheet" href="_ds/modernist-5024fd9a-56e3-46b3-ba47-44ec14d60f06/styles.css">
 <script src="_ds/modernist-5024fd9a-56e3-46b3-ba47-44ec14d60f06/_ds_bundle.js"></script>
-<script src="./image-slot.js"></script>
 <style>
   @font-face { font-family: "Livana Logo"; src: url("fonts/LivanaLogoR-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
   html { scroll-behavior: smooth; }
@@ -40,10 +39,6 @@
   </header>
 
   <section id="home" data-screen-label="Hero" style="position: relative; min-height: 660px; height: calc(100vh - 76px); display: flex; align-items: flex-end; background: #1B2A38; overflow: hidden;">
-    <div style="position: absolute; inset: 0;">
-      <image-slot id="livana-hero" shape="rect" fit="cover" placeholder="Hero — real interior photo (lobby seating or marble elevator lobby, OKLA PDF p.41). Crop so no exterior facade or signage shows."></image-slot>
-    </div>
-    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,32,43,0.86) 0%, rgba(20,32,43,0.42) 55%, rgba(20,32,43,0.28) 100%); pointer-events: none;"></div>
     <div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 84px; pointer-events: none;">
       <div style="width: 56px; height: 2px; background: #A8B79A; margin-bottom: 28px;"></div>
       <h1 style="margin: 0; font-size: clamp(44px, 6.2vw, 86px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; color: #FFFFFF; max-width: 15ch; text-wrap: pretty;">Professional Build-to-Rent Operators</h1>
@@ -66,7 +61,7 @@
 
         <article style="background: #FBF9F5; display: flex; flex-direction: column;">
           <div style="position: relative; aspect-ratio: 4 / 3;">
-            <image-slot id="livana-okla-exterior" shape="rect" fit="cover" placeholder="OKLA — real completed exterior photo (OKLA PDF p.40 or 41)" src="./images/livana-okla-exterior.webp"></image-slot>
+            <img id="livana-okla-exterior" src="./images/livana-okla-exterior-crop.png" alt="OKLA" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
           </div>
           <div style="padding: 36px 36px 40px; display: flex; flex-direction: column; gap: 18px; flex: 1;">
             <p style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #FBF9F5; background: #7C8B6F; padding: 7px 12px;">Now Leasing</p>
@@ -78,7 +73,7 @@
 
         <article style="background: #FBF9F5; display: flex; flex-direction: column;">
           <div style="position: relative; aspect-ratio: 4 / 3;">
-            <image-slot id="livana-okla-render" shape="rect" fit="cover" placeholder="OKLA - LIVANA exterior render (OKLA PDF p.1 or 6)" src="./images/livana-okla-render.webp"></image-slot>
+            <img id="livana-okla-render" src="./images/livana-okla-render-crop.png" alt="OKLA - LIVANA exterior render" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
             <div style="position: absolute; left: 0; bottom: 0; background: rgba(27,42,56,0.88); color: #FBF9F5; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 12px; pointer-events: none;">Artist's impression</div>
           </div>
           <div style="padding: 36px 36px 40px; display: flex; flex-direction: column; gap: 18px; flex: 1;">
@@ -105,7 +100,7 @@
       </div>
 
       <div style="margin-top: 80px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: center; border-top: 2px solid #1B2A38; padding-top: 56px;">
-        <image-slot id="livana-kim" style="width: 200px; height: 240px;" shape="rect" fit="cover" placeholder="Kim Barrett portrait (PDF p.55)" src="./images/livana-kim.webp"></image-slot>
+        <img id="livana-kim" src="./images/livana-kim-crop.png" alt="Kim Barrett portrait" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 200px; height: 240px;" />
         <div>
           <blockquote style="margin: 0; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.34; letter-spacing: -0.015em; font-weight: 500; color: #1B2A38; max-width: 34ch; text-wrap: pretty;">“We welcome the opportunity to manage a scalable, professionally managed BTR operating business aligned with New Zealand's housing and investment objectives.”</blockquote>
           <p style="margin: 28px 0 0; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">— Kim Barrett, Director</p>
@@ -165,11 +160,11 @@
             <p style="margin: 0 0 20px; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.5; color: #4C5862;"><br><br></p>
             <div style="position: relative; aspect-ratio: 3 / 2;">
             
-          <image-slot id="livana-interior-2" shape="rect" fit="cover" placeholder="Real interior / lobby photo (OKLA PDF p.41–42, one not used elsewhere)" style="width: 467px; height: 247px" src="./images/livana-interior-2.webp"></image-slot></div>
+          <img id="livana-interior-2" src="./images/livana-interior-2-crop.png" alt="Real interior / lobby photo" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 467px; height: 247px;" /></div>
           </div>
           <div>
             <p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Award</p>
-            <image-slot id="livana-award" style="width: 462px; aspect-ratio: 3 / 2; height: 205px" shape="rect" fit="contain" placeholder="Property Council Excellence Award graphic (PDF p.62)" src="./images/livana-award.webp"></image-slot>
+            <img id="livana-award" src="./images/livana-award-crop.png" alt="Property Council Excellence Award graphic" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 462px; aspect-ratio: 3 / 2; height: 205px;" />
           </div>
         </div>
       </div>
@@ -177,10 +172,10 @@
       <div style="margin-top: 88px; border-top: 2px solid #1B2A38; padding-top: 40px;">
         <p style="margin: 0 0 32px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C8B6F; font-weight: 600;">Partners</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 40px; align-items: center;">
-          <image-slot id="livana-logo-ergon" style="filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" shape="rect" fit="contain" placeholder="Ergon Properties logo" src="./screenshot-2026-08-13-at-8-47-53-am-msqk9mdd-pgt3.png"></image-slot>
-          <image-slot id="livana-logo-hr" style="filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" shape="rect" fit="contain" placeholder="Haydn &amp; Rollett logo" src="./images/livana-logo-hr.webp"></image-slot>
-          <image-slot id="livana-logo-marsden" style="filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" shape="rect" fit="contain" placeholder="Marsden Group logo" src="./images/livana-logo-marsden.webp"></image-slot>
-          <image-slot id="livana-logo-kingsman" style="filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" shape="rect" fit="contain" placeholder="Kingsman Development logo" src="./images/livana-logo-kingsman.webp"></image-slot>
+          <img id="livana-logo-ergon" src="./images/livana-logo-ergon-crop.png" alt="Ergon Properties logo" style="display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" />
+          <img id="livana-logo-hr" src="./images/livana-logo-hr-crop.png" alt="Haydn &amp; Rollett logo" style="display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" />
+          <img id="livana-logo-marsden" src="./images/livana-logo-marsden-crop.png" alt="Marsden Group logo" style="display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" />
+          <img id="livana-logo-kingsman" src="./images/livana-logo-kingsman-crop.png" alt="Kingsman Development logo" style="display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.55; mix-blend-mode: multiply; background: transparent; width: 100%; height: 52px;" />
         </div>
       </div>
     </div>
@@ -197,7 +192,7 @@
           <p style="margin: 28px 0 0; font-size: 19px; line-height: 1.65; color: #A8B79A; text-wrap: pretty;">The project is shovel-ready, with resource consent approved and detailed design complete.</p>
         </div>
         <div style="position: relative; aspect-ratio: 3 / 4;">
-          <image-slot id="livana-interior-3" shape="rect" fit="cover" placeholder="Real OKLA showroom interior photo (PDF p.41–42, not used elsewhere)" src="./images/livana-interior-3.webp"></image-slot>
+          <img id="livana-interior-3" src="./images/livana-interior-3-crop.png" alt="Real OKLA showroom interior photo" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
         </div>
       </div>
 
@@ -236,7 +231,7 @@
           <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #4C5862; text-wrap: pretty;">That is what happened. Fields Café now functions as a community centre for the surrounding streets: people meet there, and children play in the playground beside it. When construction begins, the café will move into the development rather than close. The same room is carried forward, so the community that formed around it continues inside the building it was always meant to serve.</p>
         </div>
         <div style="position: relative; aspect-ratio: 4 / 3;">
-          <image-slot id="livana-fields-cafe" shape="rect" fit="cover" placeholder="Fields Café — the stand-alone café building on the OKLA - LIVANA site. Ideally busy, or showing the playground alongside it." src="./images/livana-fields-cafe.webp"></image-slot>
+          <img id="livana-fields-cafe" src="./images/livana-fields-cafe-crop.png" alt="Fields Café" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
         </div>
       </div>
 
@@ -287,13 +282,13 @@
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 2px solid #1B2A38; border-left: 2px solid #1B2A38;">
           <div style="position: relative; aspect-ratio: 3 / 4; border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38;">
-            <image-slot id="livana-community-room-1" shape="rect" fit="cover" placeholder="Community Room — wide view of the main space" src="./images/livana-community-room-1.webp"></image-slot>
+            <img id="livana-community-room-1" src="./images/livana-community-room-1-crop.png" alt="Community Room" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
           </div>
           <div style="position: relative; aspect-ratio: 3 / 4; border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38;">
-            <image-slot id="livana-community-room-2" shape="rect" fit="cover" placeholder="Community Room — seating or dining detail" src="./images/livana-community-room-2.webp"></image-slot>
+            <img id="livana-community-room-2" src="./images/livana-community-room-2-crop.png" alt="Community Room" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
           </div>
           <div style="position: relative; aspect-ratio: 3 / 4; border-right: 2px solid #1B2A38; border-bottom: 2px solid #1B2A38;">
-            <image-slot id="livana-community-room-3" shape="rect" fit="cover" placeholder="Community Room — kitchen, or the space in use" src="./images/livana-community-room-3.webp"></image-slot>
+            <img id="livana-community-room-3" src="./images/livana-community-room-3-crop.png" alt="Community Room" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
           </div>
         </div>
       </div>
@@ -309,17 +304,17 @@
         <p style="margin: 0 0 40px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;">Directors</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px;">
           <div>
-            <image-slot id="livana-team-kim" style="width: 100%; height: 300px;" shape="rect" fit="cover" placeholder="Kim Barrett headshot (PDF p.59)" src="./images/livana-team-kim.webp"></image-slot>
+            <img id="livana-team-kim" src="./images/livana-team-kim-crop.png" alt="Kim Barrett headshot" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 100%; height: 300px;" />
             <h3 style="margin: 22px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Kim Barrett</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4C5862;">Director, Ergon Properties and Haydn &amp; Rollett</p>
           </div>
           <div>
-            <image-slot id="livana-team-frank" style="width: 100%; height: 300px;" shape="rect" fit="cover" placeholder="Frank Li headshot (PDF p.59)" src="./images/livana-team-frank.webp"></image-slot>
+            <img id="livana-team-frank" src="./images/livana-team-frank-crop.png" alt="Frank Li headshot" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 100%; height: 300px;" />
             <h3 style="margin: 22px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Frank Li</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4C5862;">Director, King Oak Group</p>
           </div>
           <div>
-            <image-slot id="livana-team-ken" style="width: 100%; height: 300px;" shape="rect" fit="cover" placeholder="Ken Chen headshot (PDF p.59)" src="./1c4ca9e1-37e0-4489-ab69-0538916c3d9b-msqfuq6t-uclq.png"></image-slot>
+            <img id="livana-team-ken" src="./images/livana-team-ken-crop.png" alt="Ken Chen headshot" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 100%; height: 300px;" />
             <h3 style="margin: 22px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Ken Chen</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4C5862;">Director, King Oak Group</p>
           </div>
@@ -330,17 +325,17 @@
         <p style="margin: 0 0 40px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;">Advisory Board</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px;">
           <div>
-            <image-slot id="livana-team-sajad" style="width: 100%; height: 300px;" shape="rect" fit="cover" placeholder="Sajad Bassam headshot (PDF p.59)" src="./images/livana-team-sajad.webp"></image-slot>
+            <img id="livana-team-sajad" src="./images/livana-team-sajad-crop.png" alt="Sajad Bassam headshot" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 100%; height: 300px;" />
             <h3 style="margin: 22px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Sajad Bassam</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4C5862;">Director, Marsden Group</p>
           </div>
           <div>
-            <image-slot id="livana-team-jacqui" style="width: 100%; height: 300px;" shape="rect" fit="cover" placeholder="Jacqui Cheal headshot (PDF p.59)" src="./images/livana-team-jacqui.webp"></image-slot>
+            <img id="livana-team-jacqui" src="./images/livana-team-jacqui-crop.png" alt="Jacqui Cheal headshot" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 100%; height: 300px;" />
             <h3 style="margin: 22px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Jacqui Cheal</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4C5862;">COO, Marsden Group</p>
           </div>
           <div>
-            <image-slot id="livana-team-brett" style="width: 100%; height: 300px;" shape="rect" fit="cover" placeholder="Brett Heaven headshot (PDF p.59)" src="./images/livana-team-brett.webp"></image-slot>
+            <img id="livana-team-brett" src="./images/livana-team-brett-crop.png" alt="Brett Heaven headshot" style="display: block; width: 100%; height: 100%; object-fit: cover; width: 100%; height: 300px;" />
             <h3 style="margin: 22px 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Brett Heaven</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4C5862;">Principal, Rubix</p>
           </div>
